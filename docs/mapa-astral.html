@@ -19,7 +19,7 @@ label{font-size:.92em;color:#cbd5e1}.grid{display:grid;grid-template-columns:1fr
 <!-- ORDEM: 1) pagar no checkout Hotmart da sua língua  2) preencher este formulário com o código do e-mail de compra  3) PDF por e-mail em até 24h -->
 <form id="f" onsubmit="return submitOrder(event)">
 <div class="grid">
-<div><label id="l-code"></label><input id="code" required placeholder="HP1234567890"></div>
+<div><label id="l-code"></label><input id="code" placeholder="HP1234567890"></div>
 <div><label id="l-email"></label><input id="email" type="email" required></div>
 <div><label id="l-name"></label><input id="name" required></div>
 <div><label id="l-lang"></label><select id="pdflang"><option value="pt">Português (BR)</option><option value="es">Español</option><option value="en">English</option></select></div>
@@ -46,9 +46,9 @@ code:"Código da compra (do e-mail da Hotmart)",email:"E-mail de entrega (o mesm
 lang:"Língua do PDF",date:"Data de nascimento",time:"Hora de nascimento",
 notime:"Não sei a hora (calcula sem Ascendente/casas, avisado no PDF)",city:"Cidade de nascimento",country:"País de nascimento",
 consent:"Autorizo usar estes dados só para gerar e enviar meu mapa, e apagar os dados de nascimento após 90 dias. Se for presente, a pessoa consentiu.",
-buy:"1) Pagar — R$ 47 (Hotmart)",send:"2) Enviar dados do pedido",
-note:"Ordem: pague primeiro, depois envie os dados com o código da compra. Errou um dado? Avise antes da entrega e refazemos sem custo. Reembolso total em 7 dias pelo canal de compra.",
-placeholder:"Checkout ainda não ligado (link Hotmart por substituir).",sent:"Dados registados nesta página de demonstração. Na versão final, este envio vai para o formulário/e-mail do operador."},
+buy:"2) Pagar — R$ 47 (Hotmart)",send:"3) Enviar dados do pedido",
+note:"1) Preencha os dados de nascimento. 2) Pague na Hotmart (os dados ficam guardados neste aparelho). 3) Volte aqui, ponha o código da compra e envie.  Errou um dado? Avise antes da entrega e refazemos sem custo. Reembolso total em 7 dias pelo canal de compra.",
+placeholder:"Checkout ainda não ligado (link Hotmart por substituir).",sent:"A abrir o seu e-mail com os dados preenchidos — basta enviar. Se não abrir, envie manualmente para resolveburocracias@gmail.com."},
 es:{title:"✨ Carta Natal Personalizada",sub:"El cielo del momento en que naciste, explicado en lenguaje simple: Sol, Luna, Ascendente, planetas, casas y aspectos en PDF con la rueda de tu carta.",
 price:"<strong>Precio claro:</strong> 19,90 €, pago único, garantía de 7 días, sin suscripción. PDF por correo en hasta 24 h tras el pago y el envío de datos.",
 warn:"⚠️ Entretenimiento y autoconocimiento. La astrología es un lenguaje simbólico: no predice el futuro ni sustituye orientación médica, psicológica, jurídica o financiera.",
@@ -56,9 +56,9 @@ code:"Código de compra (del correo de Hotmart)",email:"Correo de entrega (el mi
 lang:"Idioma del PDF",date:"Fecha de nacimiento",time:"Hora de nacimiento",
 notime:"No sé la hora (calcula sin Ascendente/casas, indicado en el PDF)",city:"Ciudad de nacimiento",country:"País de nacimiento",
 consent:"Autorizo usar estos datos solo para generar y enviar mi carta, y borrar los datos de nacimiento tras 90 días. Si es regalo, la persona consintió.",
-buy:"1) Pagar — 19,90 € (Hotmart)",send:"2) Enviar datos del pedido",
-note:"Orden: paga primero y luego envía los datos con el código de compra. ¿Te equivocaste en un dato? Avísanos antes de la entrega y lo rehacemos sin coste. Reembolso total en 7 días.",
-placeholder:"Pago aún no conectado (enlace Hotmart por sustituir).",sent:"Datos registrados en esta página de demostración. En la versión final, este envío irá al formulario/correo del operador."},
+buy:"2) Pagar — 19,90 € (Hotmart)",send:"3) Enviar datos del pedido",
+note:"1) Completa los datos de nacimiento. 2) Paga en Hotmart (los datos quedan guardados en este dispositivo). 3) Vuelve aquí, pon el código de compra y envía.  ¿Te equivocaste en un dato? Avísanos antes de la entrega y lo rehacemos sin coste. Reembolso total en 7 días.",
+placeholder:"Pago aún no conectado (enlace Hotmart por sustituir).",sent:"Abriendo tu correo con los datos completados: solo tienes que enviarlo. Si no se abre, envía manualmente a resolveburocracias@gmail.com."},
 en:{title:"✨ Personalised Natal Chart",sub:"The sky at the moment you were born, explained in plain language: Sun, Moon, Rising sign, planets, houses and aspects in a PDF with your chart wheel.",
 price:"<strong>Clear price:</strong> US$19.99, one-time payment, 7-day guarantee, no subscription. PDF by email within 24h after payment and birth details.",
 warn:"⚠️ Entertainment and self-knowledge. Astrology is a symbolic language: it does not predict the future or replace medical, psychological, legal or financial advice.",
@@ -66,9 +66,9 @@ code:"Purchase code (from your Hotmart email)",email:"Delivery email (same as pu
 lang:"PDF language",date:"Date of birth",time:"Time of birth",
 notime:"I don't know the time (no Rising sign/houses, stated in the PDF)",city:"City of birth",country:"Country of birth",
 consent:"I allow these details to be used only to generate and send my chart, and birth details to be deleted after 90 days. If a gift, the person consented.",
-buy:"1) Pay — US$19.99 (Hotmart)",send:"2) Submit order details",
-note:"Order: pay first, then submit details with your purchase code. Typed something wrong? Tell us before delivery and we redo it free. Full refund within 7 days via the purchase channel.",
-placeholder:"Checkout not connected yet (Hotmart link to be replaced).",sent:"Details recorded on this demo page. In the final version this submits to the operator's form/email."}};
+buy:"2) Pay — US$19.99 (Hotmart)",send:"3) Submit order details",
+note:"1) Fill in the birth details. 2) Pay on Hotmart (details stay saved on this device). 3) Come back, add your purchase code and submit.  Typed something wrong? Tell us before delivery and we redo it free. Full refund within 7 days via the purchase channel.",
+placeholder:"Checkout not connected yet (Hotmart link to be replaced).",sent:"Opening your email with the details filled in — just press send. If it does not open, email resolveburocracias@gmail.com manually."}};
 let lang="pt";
 function setLang(l){lang=l;document.documentElement.lang=l==="pt"?"pt-BR":l;
 ["pt","es","en"].forEach(x=>document.getElementById("b-"+x).classList.toggle("on",x===l));
@@ -78,12 +78,20 @@ const t=T[l];document.getElementById("pdflang").value=l;
 ["l-consent",t.consent],["t-buy",t.buy],["t-send",t.send],["t-note",t.note]
 ].forEach(([id,v])=>document.getElementById(id).textContent=v);
 document.getElementById("t-price").innerHTML=t.price;document.getElementById("msg").textContent=""}
-function goCheckout(){const u=CHECKOUT[lang];
-if(u.startsWith("SUBSTITUIR")){document.getElementById("msg").textContent=T[lang].placeholder;return}
-window.open(u,"_blank")}
-function submitOrder(ev){ev.preventDefault();
-if(!document.getElementById("notime").checked&&!document.getElementById("time").value){
-document.getElementById("msg").textContent=T[lang].notime;return false}
-document.getElementById("msg").textContent=T[lang].sent;return false}
-setLang("pt");
+const FIELDS=["code","email","name","pdflang","date","time","city","country"];
+function saveLocal(){const d={};FIELDS.forEach(id=>d[id]=document.getElementById(id).value);d.notime=document.getElementById("notime").checked;d.lang=lang;try{localStorage.setItem("mapaPedido",JSON.stringify(d))}catch(e){}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem("mapaPedido")||"null");if(!d)return;FIELDS.forEach(id=>{if(d[id])document.getElementById(id).value=d[id]});document.getElementById("notime").checked=!!d.notime}catch(e){}}
+function birthValid(){return document.getElementById("name").value&&document.getElementById("date").value&&document.getElementById("city").value&&document.getElementById("country").value&&(document.getElementById("notime").checked||document.getElementById("time").value)&&document.getElementById("consent").checked}
+function goCheckout(){saveLocal();if(!birthValid()){document.getElementById("msg").textContent=T[lang].note;document.getElementById("name").focus();return}
+window.open(CHECKOUT[lang],"_blank")}
+function submitOrder(ev){ev.preventDefault();saveLocal();
+if(!birthValid()||!document.getElementById("code").value||!document.getElementById("email").value){
+document.getElementById("msg").textContent=T[lang].note;return false}
+const g=id=>document.getElementById(id).value;
+const body=["Mapa Astral — pedido","Código Hotmart: "+g("code"),"E-mail de entrega: "+g("email"),"Nome no PDF: "+g("name"),"Língua do PDF: "+g("pdflang"),"Data de nascimento: "+g("date"),"Hora: "+(document.getElementById("notime").checked?"não sei":g("time")),"Cidade: "+g("city"),"País: "+g("country")].join("\n");
+document.getElementById("msg").textContent=T[lang].sent;
+window.location.href="mailto:resolveburocracias@gmail.com?subject="+encodeURIComponent("Mapa Astral — "+g("code"))+"&body="+encodeURIComponent(body);
+return false}
+FIELDS.forEach(id=>document.getElementById(id).addEventListener("input",saveLocal));
+setLang("pt");loadLocal();
 </script></body></html>
