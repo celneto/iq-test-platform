@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa Astral Personalizado / Carta Natal / Natal Chart</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#111827;color:#e5e7eb;margin:0;padding:20px}
+.card{max-width:860px;margin:24px auto;background:#1f2937;border-radius:16px;padding:28px;box-shadow:0 10px 30px #0008}
+.price{background:#14532d;padding:14px;border-radius:10px}.warn{background:#713f12;padding:12px;border-radius:10px;font-size:.92em}
+button{background:#7c3aed;color:#fff;border:0;padding:13px 20px;border-radius:10px;cursor:pointer;margin:6px 4px;font-size:1em}
+button:disabled{background:#4b5563;cursor:not-allowed}input,select{padding:10px;border-radius:8px;border:1px solid #4b5563;background:#111827;color:#fff;width:100%;box-sizing:border-box;margin:4px 0 12px}
+label{font-size:.92em;color:#cbd5e1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}.muted{color:#9ca3af;font-size:.92em}
+.lang button{background:#374151}.lang button.on{background:#7c3aed}
+</style></head><body>
+<div class="card">
+<div class="lang"><button id="b-pt" class="on" onclick="setLang('pt')">Português (BR)</button>
+<button id="b-es" onclick="setLang('es')">Español</button><button id="b-en" onclick="setLang('en')">English</button></div>
+<h1 id="t-title"></h1><p id="t-sub"></p>
+<p class="price" id="t-price"></p><p class="warn" id="t-warn"></p>
+<!-- ORDEM: 1) pagar no checkout Hotmart da sua língua  2) preencher este formulário com o código do e-mail de compra  3) PDF por e-mail em até 24h -->
+<form id="f" onsubmit="return submitOrder(event)">
+<div class="grid">
+<div><label id="l-code"></label><input id="code" required placeholder="HP1234567890"></div>
+<div><label id="l-email"></label><input id="email" type="email" required></div>
+<div><label id="l-name"></label><input id="name" required></div>
+<div><label id="l-lang"></label><select id="pdflang"><option value="pt">Português (BR)</option><option value="es">Español</option><option value="en">English</option></select></div>
+<div><label id="l-date"></label><input id="date" type="date" required></div>
+<div><label id="l-time"></label><input id="time" type="time">
+<label><input type="checkbox" id="notime" style="width:auto"> <span id="l-notime"></span></label></div>
+<div><label id="l-city"></label><input id="city" required></div>
+<div><label id="l-country"></label><input id="country" required></div>
+</div>
+<label><input type="checkbox" id="consent" required style="width:auto"> <span id="l-consent"></span></label><br>
+<button type="button" id="t-buy" onclick="goCheckout()"></button>
+<button type="submit" id="t-send"></button>
+</form>
+<p class="muted" id="t-note"></p><p id="msg"></p>
+</div>
+<script>
+// === SUBSTITUIR pelos links reais de checkout Hotmart após criar os produtos ===
+const CHECKOUT={pt:"SUBSTITUIR_LINK_HOTMART_MAPA_PT",es:"SUBSTITUIR_LINK_HOTMART_MAPA_ES",en:"SUBSTITUIR_LINK_HOTMART_MAPA_EN"};
+const T={
+pt:{title:"✨ Mapa Astral Personalizado",sub:"O céu do momento em que você nasceu, explicado em linguagem simples: Sol, Lua, Ascendente, planetas, casas e aspectos em PDF com a roda do seu mapa.",
+price:"<strong>Preço claro:</strong> R$ 47, pagamento único, garantia de 7 dias, sem assinatura. PDF por e-mail em até 24h após pagamento e envio dos dados.",
+warn:"⚠️ Entretenimento e autoconhecimento. Astrologia é linguagem simbólica: não prevê o futuro nem substitui orientação médica, psicológica, jurídica ou financeira.",
+code:"Código da compra (do e-mail da Hotmart)",email:"E-mail de entrega (o mesmo da compra)",name:"Nome (como quer no PDF)",
+lang:"Língua do PDF",date:"Data de nascimento",time:"Hora de nascimento",
+notime:"Não sei a hora (calcula sem Ascendente/casas, avisado no PDF)",city:"Cidade de nascimento",country:"País de nascimento",
+consent:"Autorizo usar estes dados só para gerar e enviar meu mapa, e apagar os dados de nascimento após 90 dias. Se for presente, a pessoa consentiu.",
+buy:"1) Pagar — R$ 47 (Hotmart)",send:"2) Enviar dados do pedido",
+note:"Ordem: pague primeiro, depois envie os dados com o código da compra. Errou um dado? Avise antes da entrega e refazemos sem custo. Reembolso total em 7 dias pelo canal de compra.",
+placeholder:"Checkout ainda não ligado (link Hotmart por substituir).",sent:"Dados registados nesta página de demonstração. Na versão final, este envio vai para o formulário/e-mail do operador."},
+es:{title:"✨ Carta Natal Personalizada",sub:"El cielo del momento en que naciste, explicado en lenguaje simple: Sol, Luna, Ascendente, planetas, casas y aspectos en PDF con la rueda de tu carta.",
+price:"<strong>Precio claro:</strong> 19,90 €, pago único, garantía de 7 días, sin suscripción. PDF por correo en hasta 24 h tras el pago y el envío de datos.",
+warn:"⚠️ Entretenimiento y autoconocimiento. La astrología es un lenguaje simbólico: no predice el futuro ni sustituye orientación médica, psicológica, jurídica o financiera.",
+code:"Código de compra (del correo de Hotmart)",email:"Correo de entrega (el mismo de la compra)",name:"Nombre (como quieres en el PDF)",
+lang:"Idioma del PDF",date:"Fecha de nacimiento",time:"Hora de nacimiento",
+notime:"No sé la hora (calcula sin Ascendente/casas, indicado en el PDF)",city:"Ciudad de nacimiento",country:"País de nacimiento",
+consent:"Autorizo usar estos datos solo para generar y enviar mi carta, y borrar los datos de nacimiento tras 90 días. Si es regalo, la persona consintió.",
+buy:"1) Pagar — 19,90 € (Hotmart)",send:"2) Enviar datos del pedido",
+note:"Orden: paga primero y luego envía los datos con el código de compra. ¿Te equivocaste en un dato? Avísanos antes de la entrega y lo rehacemos sin coste. Reembolso total en 7 días.",
+placeholder:"Pago aún no conectado (enlace Hotmart por sustituir).",sent:"Datos registrados en esta página de demostración. En la versión final, este envío irá al formulario/correo del operador."},
+en:{title:"✨ Personalised Natal Chart",sub:"The sky at the moment you were born, explained in plain language: Sun, Moon, Rising sign, planets, houses and aspects in a PDF with your chart wheel.",
+price:"<strong>Clear price:</strong> US$19.99, one-time payment, 7-day guarantee, no subscription. PDF by email within 24h after payment and birth details.",
+warn:"⚠️ Entertainment and self-knowledge. Astrology is a symbolic language: it does not predict the future or replace medical, psychological, legal or financial advice.",
+code:"Purchase code (from your Hotmart email)",email:"Delivery email (same as purchase)",name:"Name (as you want it in the PDF)",
+lang:"PDF language",date:"Date of birth",time:"Time of birth",
+notime:"I don't know the time (no Rising sign/houses, stated in the PDF)",city:"City of birth",country:"Country of birth",
+consent:"I allow these details to be used only to generate and send my chart, and birth details to be deleted after 90 days. If a gift, the person consented.",
+buy:"1) Pay — US$19.99 (Hotmart)",send:"2) Submit order details",
+note:"Order: pay first, then submit details with your purchase code. Typed something wrong? Tell us before delivery and we redo it free. Full refund within 7 days via the purchase channel.",
+placeholder:"Checkout not connected yet (Hotmart link to be replaced).",sent:"Details recorded on this demo page. In the final version this submits to the operator's form/email."}};
+let lang="pt";
+function setLang(l){lang=l;document.documentElement.lang=l==="pt"?"pt-BR":l;
+["pt","es","en"].forEach(x=>document.getElementById("b-"+x).classList.toggle("on",x===l));
+const t=T[l];document.getElementById("pdflang").value=l;
+[["t-title",t.title],["t-sub",t.sub],["t-warn",t.warn],["l-code",t.code],["l-email",t.email],["l-name",t.name],
+["l-lang",t.lang],["l-date",t.date],["l-time",t.time],["l-notime",t.notime],["l-city",t.city],["l-country",t.country],
+["l-consent",t.consent],["t-buy",t.buy],["t-send",t.send],["t-note",t.note]
+].forEach(([id,v])=>document.getElementById(id).textContent=v);
+document.getElementById("t-price").innerHTML=t.price;document.getElementById("msg").textContent=""}
+function goCheckout(){const u=CHECKOUT[lang];
+if(u.startsWith("SUBSTITUIR")){document.getElementById("msg").textContent=T[lang].placeholder;return}
+window.open(u,"_blank")}
+function submitOrder(ev){ev.preventDefault();
+if(!document.getElementById("notime").checked&&!document.getElementById("time").value){
+document.getElementById("msg").textContent=T[lang].notime;return false}
+document.getElementById("msg").textContent=T[lang].sent;return false}
+setLang("pt");
+</script></body></html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste de QI — estimativa divertida (PT-BR / ES / EN)</title>
+<meta name="description" content="Teste de QI estimado de entretenimento, 20 questões em português, espanhol e inglês. Faixa estimada grátis; relatório completo em PDF: R$ 14,90 / €4,99 / US$4.99. Não é QI oficial nem clínico. 16+.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px;line-height:1.5}
+.card{max-width:760px;margin:20px auto;background:#1e293b;border-radius:16px;padding:28px;box-shadow:0 10px 30px #0008}
+h1{margin-top:0;font-size:1.7em}h2{font-size:1.25em}
+.price{background:#14532d;padding:14px;border-radius:10px;font-size:1.05em}
+.warn{background:#713f12;padding:12px;border-radius:10px;font-size:.93em}
+button{background:#2563eb;color:#fff;border:0;padding:13px 20px;border-radius:10px;font-size:1em;cursor:pointer;margin:6px 4px}
+button:hover:not(:disabled){background:#1d4ed8}
+button:disabled{background:#475569;cursor:not-allowed}
+.langbar{max-width:760px;margin:0 auto;text-align:right}
+.langbar button{background:#334155;padding:8px 14px;font-size:.95em}
+.langbar button[aria-pressed="true"]{background:#2563eb;font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:#334155;margin:8px 0}
+.opt:hover{background:#3b4c63}
+.bar{height:12px;background:#334155;border-radius:6px;overflow:hidden;margin:10px 0}
+.bar div{height:100%;background:#22c55e;transition:width .3s}
+.muted{color:#94a3b8;font-size:.93em}
+.big{font-size:2.4em;font-weight:700;margin:.2em 0}
+.hide{display:none}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+td,th{border-bottom:1px solid #334155;padding:8px;text-align:left}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5em;font-weight:700;letter-spacing:.06em;background:#0f172a;border:2px dashed #22c55e;border-radius:10px;padding:14px;text-align:center;word-break:break-all}
+footer{max-width:760px;margin:24px auto;color:#94a3b8;font-size:.88em}
+</style>
+</head>
+<body>
+
+<nav class="langbar" aria-label="Language / Idioma">
+  <button type="button" id="lang-pt" onclick="setLang('pt')" aria-pressed="true">🇧🇷 PT-BR</button>
+  <button type="button" id="lang-es" onclick="setLang('es')" aria-pressed="false">🇪🇸 ES</button>
+  <button type="button" id="lang-en" onclick="setLang('en')" aria-pressed="false">🇬🇧 EN</button>
+</nav>
+
+<section class="card" id="intro">
+  <h1 id="t-h1"></h1>
+  <p id="t-intro"></p>
+  <p class="price"><strong id="t-priceTitle"></strong> <span id="t-priceBody"></span></p>
+  <p class="warn" id="t-warn"></p>
+  <button type="button" id="t-start" onclick="start()"></button>
+  <button type="button" id="t-sampleBtn1" onclick="showSample('intro')"></button>
+</section>
+
+<section class="card hide" id="quiz" aria-live="polite">
+  <p class="muted"><span id="qnum"></span> · <span id="qarea"></span> · ⏱ <span id="timer">20:00</span></p>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progwrap"><div id="prog" style="width:0%"></div></div>
+  <h2 id="qtext"></h2>
+  <div id="opts"></div>
+</section>
+
+<section class="card hide" id="teaser">
+  <h1 id="t-teaserH"></h1>
+  <p class="warn hide" id="t-timeout"></p>
+  <p class="big" id="band"></p>
+  <p id="cat"></p>
+  <p class="muted" id="t-teaserNote"></p>
+</section>
+
+<section class="card hide" id="paywall">
+  <h1 id="t-payH"></h1>
+  <p class="price" id="t-payBody"></p>
+  <p id="t-codeLabel"></p>
+  <p class="code" id="resultCode">—</p>
+  <p class="muted" id="t-codeHelp"></p>
+  <button type="button" id="checkoutBtn" onclick="goCheckout()"></button>
+  <button type="button" id="t-copy" onclick="copyCode()"></button>
+  <button type="button" id="t-sampleBtn2" onclick="showSample('teaser')"></button>
+  <button type="button" id="t-redo" onclick="location.reload()"></button>
+</section>
+
+<section class="card hide" id="sample">
+  <h1 id="t-sampleH"></h1>
+  <p class="muted" id="t-sampleNote"></p>
+  <p class="big" id="t-sampleScore" style="font-size:1.7em"></p>
+  <p id="t-samplePct"></p>
+  <table><thead><tr><th id="t-areaCol"></th><th id="t-hitsCol"></th></tr></thead>
+  <tbody id="sampleAreas"></tbody></table>
+  <h2 id="t-keyH"></h2>
+  <div id="sampleKey"></div>
+  <button type="button" id="t-back" onclick="hideSample()"></button>
+</section>
+
+<footer><p id="t-footer"></p></footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   ⚠️  AÇÃO DO OPERADOR — SUBSTITUIR ANTES DE PUBLICAR / OPERATOR ACTION
+   Troque os três placeholders abaixo pelos links reais de checkout do
+   Hotmart (um produto/oferta por idioma e preço):
+     pt → R$ 14,90 · es → €4,99 · en → US$4.99
+   Replace the three placeholders below with the real Hotmart checkout
+   links. Enquanto o valor não for uma URL http(s), o botão de compra
+   fica DESATIVADO automaticamente (nenhuma venda é simulada).
+   ===================================================================== */
+const CHECKOUT = {
+  pt: "SUBSTITUIR_LINK_HOTMART_QI_PT",
+  es: "SUBSTITUIR_LINK_HOTMART_QI_ES",
+  en: "SUBSTITUIR_LINK_HOTMART_QI_EN"
+};
+
+/* Dados compartilhados com qi_relatorio_gerador.py (mesma fonte):
+   perguntas, gabarito e explicações idênticos nos dois arquivos. */
+const DATA = {"prices": {"pt": "R$ 14,90", "es": "€4,99", "en": "US$4.99"}, "areas": {"pt": {"seq": "Sequências", "num": "Números", "log": "Lógica", "verb": "Verbal", "spat": "Espacial"}, "es": {"seq": "Secuencias", "num": "Números", "log": "Lógica", "verb": "Verbal", "spat": "Espacial"}, "en": {"seq": "Sequences", "num": "Numbers", "log": "Logic", "verb": "Verbal", "spat": "Spatial"}}, "questions": {"pt": [["seq", "2, 6, 12, 20, 30, ?", ["36", "40", "42", "44"], 2, "Diferenças: +4, +6, +8, +10, depois +12 → 42."], ["seq", "3, 3, 6, 18, 72, ?", ["144", "216", "360", "432"], 2, "Multiplica por 1, 2, 3, 4, depois por 5 → 360."], ["num", "Se 5 máquinas fazem 5 peças em 5 minutos, 100 máquinas fazem 100 peças em quanto tempo?", ["100 min", "50 min", "5 min", "1 min"], 2, "Cada máquina faz 1 peça em 5 min; trabalhando em paralelo, são 5 minutos."], ["log", "Todos os gatos são mamíferos. Alguns mamíferos são pretos. Logo:", ["Todos os gatos são pretos", "Alguns gatos são pretos", "Nenhum gato é preto", "Não dá para concluir a cor dos gatos"], 3, "Os mamíferos pretos podem não incluir nenhum gato; nada se conclui sobre a cor dos gatos."], ["verb", "Livro está para leitura assim como garfo está para:", ["Cozinha", "Comer", "Metal", "Mesa"], 1, "Relação de uso: livro serve para ler, garfo serve para comer."], ["verb", "Qual palavra não pertence ao grupo?", ["Rio", "Lago", "Montanha", "Oceano"], 2, "Rio, lago e oceano são corpos de água; montanha não é."], ["spat", "Você vira à esquerda 3 vezes seguidas (90° cada vez). Em relação ao início, para onde você aponta?", ["Frente", "Direita", "Trás", "Esquerda"], 1, "3 × 90° à esquerda = 270° à esquerda, o mesmo que 90° à direita."], ["spat", "Num cubo, as faces opostas são 1–6, 2–5 e 3–4. Se o 1 está em cima e o 2 na frente, o que está embaixo?", ["2", "3", "5", "6"], 3, "A face oposta ao 1 é o 6, logo o 6 está embaixo."], ["seq", "A, C, F, J, O, ?  (A=1, B=2, C=3, …)", ["S", "T", "U", "V"], 2, "Saltos de +2, +3, +4, +5 letras; o próximo é +6: O → U."], ["num", "Qual é o próximo número primo depois de 29?", ["31", "33", "35", "37"], 0, "31 só é divisível por 1 e por si mesmo; 33 e 35 são compostos."], ["log", "Se chover, levo guarda-chuva. Não levei guarda-chuva. Logo:", ["Não choveu", "Choveu", "Talvez chova", "Levei capa de chuva"], 0, "Pela contrapositiva da regra dada: sem guarda-chuva ⇒ não choveu."], ["verb", "O oposto de “escasso” é:", ["Raro", "Abundante", "Caro", "Fraco"], 1, "Escasso significa pouco/insuficiente; o oposto é abundante."], ["num", "15% de 200 é:", ["20", "25", "30", "35"], 2, "0,15 × 200 = 30."], ["seq", "1, 4, 9, 16, 25, ?", ["30", "32", "36", "49"], 2, "São quadrados: 1², 2², 3², 4², 5² e o próximo 6² = 36."], ["spat", "Um relógio marca exatamente 3h00. O ângulo menor entre os ponteiros é:", ["60°", "90°", "120°", "180°"], 1, "Às 3h00 os ponteiros formam um quarto de volta: 90°."], ["log", "Ana é mais alta que Bia. Bia é mais alta que Cida. Quem é a mais baixa?", ["Ana", "Bia", "Cida", "Não dá para saber"], 2, "A ordem é Ana > Bia > Cida, logo Cida é a mais baixa."], ["verb", "“Biblioteca” está para “livros” assim como “arquivo” está para:", ["Papel", "Documentos", "Pasta", "Escritório"], 1, "Biblioteca guarda livros; arquivo guarda documentos."], ["num", "Se x + 7 = 19, então 2x é:", ["12", "19", "24", "38"], 2, "x = 19 − 7 = 12, logo 2x = 24."], ["seq", "100, 97, 91, 82, 70, ?", ["55", "58", "60", "63"], 0, "Diferenças: −3, −6, −9, −12, depois −15 → 55."], ["log", "Numa fila, João é o 5.º contando da frente e também o 5.º contando de trás. Quantas pessoas há na fila?", ["9", "10", "11", "25"], 0, "4 pessoas à frente + João + 4 atrás = 9 pessoas."]], "es": [["seq", "2, 6, 12, 20, 30, ?", ["36", "40", "42", "44"], 2, "Diferencias: +4, +6, +8, +10 y después +12 → 42."], ["seq", "3, 3, 6, 18, 72, ?", ["144", "216", "360", "432"], 2, "Se multiplica por 1, 2, 3, 4 y después por 5 → 360."], ["num", "Si 5 máquinas hacen 5 piezas en 5 minutos, ¿cuánto tardan 100 máquinas en hacer 100 piezas?", ["100 min", "50 min", "5 min", "1 min"], 2, "Cada máquina hace 1 pieza en 5 min; trabajando en paralelo, son 5 minutos."], ["log", "Todos los gatos son mamíferos. Algunos mamíferos son negros. Por lo tanto:", ["Todos los gatos son negros", "Algunos gatos son negros", "Ningún gato es negro", "No se puede concluir el color de los gatos"], 3, "Los mamíferos negros podrían no incluir ningún gato; no se concluye nada sobre su color."], ["verb", "Libro es a lectura como tenedor es a:", ["Cocina", "Comer", "Metal", "Mesa"], 1, "Relación de uso: el libro sirve para leer, el tenedor para comer."], ["verb", "¿Qué palabra no pertenece al grupo?", ["Río", "Lago", "Montaña", "Océano"], 2, "Río, lago y océano son masas de agua; la montaña no."], ["spat", "Giras a la izquierda 3 veces seguidas (90° cada vez). Respecto al inicio, ¿hacia dónde apuntas?", ["Al frente", "A la derecha", "Atrás", "A la izquierda"], 1, "3 × 90° a la izquierda = 270° a la izquierda, igual que 90° a la derecha."], ["spat", "En un cubo, las caras opuestas son 1–6, 2–5 y 3–4. Si el 1 está arriba y el 2 al frente, ¿qué hay abajo?", ["2", "3", "5", "6"], 3, "La cara opuesta al 1 es el 6, así que abajo está el 6."], ["seq", "A, C, F, J, O, ?  (sin contar la Ñ: A=1, B=2, C=3, …)", ["S", "T", "U", "V"], 2, "Saltos de +2, +3, +4, +5 letras; el siguiente es +6: O → U. (Se usa el alfabeto sin la Ñ, indicado en la pregunta.)"], ["num", "¿Cuál es el siguiente número primo después de 29?", ["31", "33", "35", "37"], 0, "31 solo es divisible por 1 y por sí mismo; 33 y 35 son compuestos."], ["log", "Si llueve, llevo paraguas. No llevé paraguas. Por lo tanto:", ["No llovió", "Llovió", "Quizás llueva", "Llevé impermeable"], 0, "Por la contrapositiva de la regla dada: sin paraguas ⇒ no llovió."], ["verb", "Lo contrario de «escaso» es:", ["Raro", "Abundante", "Caro", "Débil"], 1, "Escaso significa poco/insuficiente; lo contrario es abundante."], ["num", "El 15% de 200 es:", ["20", "25", "30", "35"], 2, "0,15 × 200 = 30."], ["seq", "1, 4, 9, 16, 25, ?", ["30", "32", "36", "49"], 2, "Son cuadrados: 1², 2², 3², 4², 5² y el siguiente 6² = 36."], ["spat", "Un reloj marca exactamente las 3:00. El ángulo menor entre las agujas es:", ["60°", "90°", "120°", "180°"], 1, "A las 3:00 las agujas forman un cuarto de vuelta: 90°."], ["log", "Ana es más alta que Bea. Bea es más alta que Carmen. ¿Quién es la más baja?", ["Ana", "Bea", "Carmen", "No se puede saber"], 2, "El orden es Ana > Bea > Carmen, así que Carmen es la más baja."], ["verb", "«Biblioteca» es a «libros» como «archivo» es a:", ["Papel", "Documentos", "Carpeta", "Oficina"], 1, "La biblioteca guarda libros; el archivo guarda documentos."], ["num", "Si x + 7 = 19, entonces 2x es:", ["12", "19", "24", "38"], 2, "x = 19 − 7 = 12, así que 2x = 24."], ["seq", "100, 97, 91, 82, 70, ?", ["55", "58", "60", "63"], 0, "Diferencias: −3, −6, −9, −12 y después −15 → 55."], ["log", "En una fila, Juan es el 5.º contando desde delante y también el 5.º contando desde atrás. ¿Cuántas personas hay en la fila?", ["9", "10", "11", "25"], 0, "4 personas delante + Juan + 4 detrás = 9 personas."]], "en": [["seq", "2, 6, 12, 20, 30, ?", ["36", "40", "42", "44"], 2, "Differences: +4, +6, +8, +10, then +12 → 42."], ["seq", "3, 3, 6, 18, 72, ?", ["144", "216", "360", "432"], 2, "Multiply by 1, 2, 3, 4, then by 5 → 360."], ["num", "If 5 machines make 5 parts in 5 minutes, how long do 100 machines take to make 100 parts?", ["100 min", "50 min", "5 min", "1 min"], 2, "Each machine makes 1 part in 5 minutes; working in parallel, it takes 5 minutes."], ["log", "All cats are mammals. Some mammals are black. Therefore:", ["All cats are black", "Some cats are black", "No cat is black", "Nothing can be concluded about the cats' colour"], 3, "The black mammals might include no cats at all, so nothing follows about the cats' colour."], ["verb", "Book is to reading as fork is to:", ["Kitchen", "Eating", "Metal", "Table"], 1, "A use relationship: a book is for reading, a fork is for eating."], ["verb", "Which word does not belong in the group?", ["River", "Lake", "Mountain", "Ocean"], 2, "River, lake and ocean are bodies of water; a mountain is not."], ["spat", "You turn left 3 times in a row (90° each time). Compared with where you started, which way are you facing?", ["Forwards", "Right", "Backwards", "Left"], 1, "3 × 90° left = 270° left, which is the same as 90° right."], ["spat", "On a cube, the opposite faces are 1–6, 2–5 and 3–4. If 1 is on top and 2 is at the front, what is underneath?", ["2", "3", "5", "6"], 3, "The face opposite 1 is 6, so 6 is underneath."], ["seq", "A, C, F, J, O, ?  (A=1, B=2, C=3, …)", ["S", "T", "U", "V"], 2, "Jumps of +2, +3, +4, +5 letters; the next is +6: O → U."], ["num", "What is the next prime number after 29?", ["31", "33", "35", "37"], 0, "31 is divisible only by 1 and itself; 33 and 35 are composite."], ["log", "If it rains, I take an umbrella. I did not take an umbrella. Therefore:", ["It did not rain", "It rained", "It might rain", "I took a raincoat"], 0, "By the contrapositive of the given rule: no umbrella ⇒ it did not rain."], ["verb", "The opposite of “scarce” is:", ["Rare", "Plentiful", "Expensive", "Weak"], 1, "Scarce means in short supply; the opposite is plentiful."], ["num", "15% of 200 is:", ["20", "25", "30", "35"], 2, "0.15 × 200 = 30."], ["seq", "1, 4, 9, 16, 25, ?", ["30", "32", "36", "49"], 2, "These are squares: 1², 2², 3², 4², 5², and next 6² = 36."], ["spat", "A clock shows exactly 3:00. The smaller angle between the hands is:", ["60°", "90°", "120°", "180°"], 1, "At 3:00 the hands form a quarter turn: 90°."], ["log", "Anna is taller than Beth. Beth is taller than Cara. Who is the shortest?", ["Anna", "Beth", "Cara", "It cannot be known"], 2, "The order is Anna > Beth > Cara, so Cara is the shortest."], ["verb", "“Library” is to “books” as “archive” is to:", ["Paper", "Documents", "Folder", "Office"], 1, "A library stores books; an archive stores documents."], ["num", "If x + 7 = 19, then 2x is:", ["12", "19", "24", "38"], 2, "x = 19 − 7 = 12, so 2x = 24."], ["seq", "100, 97, 91, 82, 70, ?", ["55", "58", "60", "63"], 0, "Differences: −3, −6, −9, −12, then −15 → 55."], ["log", "In a queue, John is 5th from the front and also 5th from the back. How many people are in the queue?", ["9", "10", "11", "25"], 0, "4 people in front + John + 4 behind = 9 people."]]}, "ui": {"pt": {"htmlLang": "pt-BR", "title": "Teste de QI — estimativa divertida (PT-BR / ES / EN)", "h1": "🧠 Teste de QI — quanto você estima?", "intro": "20 questões originais de sequências, números, lógica, palavras e raciocínio espacial. Cerca de 15 minutos, sem cadastro. Tempo máximo: 20 minutos.", "priceTitle": "Preço claro, antes de começar:", "priceBody": "fazer o teste e ver sua faixa estimada e categoria é grátis. O relatório completo em PDF (número estimado, percentil aproximado, desempenho por área, gabarito explicado das 20 questões, plano de treino de 7 dias e certificado de participação) custa {price}, pagamento único via Hotmart, garantia de 7 dias, sem assinatura. O PDF é enviado por e-mail em até 24h após a confirmação do pagamento e do seu código de resultado.", "warn": "⚠️ Entretenimento e autoconhecimento: é uma estimativa, não é QI oficial nem clínico, não diagnostica nada e não serve para escola, emprego ou Mensa. Avaliação oficial só com psicólogo habilitado, com instrumento normatizado. Para maiores de 16 anos.", "start": "Começar o teste grátis", "question": "Questão {n} de 20", "teaserH": "Seu resultado estimado (grátis)", "teaserNote": "Faixa estimada a partir de 20 questões respondidas sem supervisão. O número estimado exato, o percentil aproximado, as áreas fortes/fracas e o gabarito explicado estão no relatório completo.", "catVeryHigh": "Categoria estimada: muito acima da média", "catHigh": "Categoria estimada: acima da média", "catMid": "Categoria estimada: dentro da média", "catLow": "Categoria estimada: abaixo da média", "catVeryLow": "Categoria estimada: bem abaixo da média (teste curto — não conclua nada disso sozinho)", "payH": "Relatório completo em PDF", "payBody": "Relatório completo: {price} · pagamento único via Hotmart · garantia de 7 dias · PDF por e-mail em até 24h após o pagamento. Inclui número estimado, percentil aproximado, desempenho por área, gabarito explicado, plano de treino de 7 dias e certificado de participação (não oficial).", "codeLabel": "Seu código de resultado (guarde e envie após a compra):", "codeHelp": "Depois de pagar, envie este código junto com o nome que deve ir no relatório, respondendo ao e-mail da compra / pelo canal indicado no Hotmart. É com ele que geramos o seu PDF — sem o código não conseguimos reconstruir suas respostas.", "copy": "Copiar código", "copied": "Código copiado ✓", "checkout": "Desbloquear relatório — {price}", "checkoutOff": "Checkout ainda não ativado — {price} (link Hotmart a inserir)", "sampleBtn": "Ver amostra do relatório pago", "redo": "Refazer o teste", "back": "Voltar", "sampleH": "Amostra do relatório completo (exemplo fictício)", "sampleNote": "Exemplo ilustrativo: Maria Exemplo (nome fictício), 14/20 acertos. No relatório pago, isto vai em PDF personalizado com o seu nome, o gabarito explicado das 20 questões e o certificado de participação.", "sampleScore": "QI estimado: 112 (14/20 acertos)", "samplePct": "Percentil aproximado: 79 (estimativa; fórmula 70 + 3 × acertos, teto 70–130, sem amostra de calibração).", "areaCol": "Área", "hitsCol": "Acertos", "keyH": "Gabarito explicado (3 primeiras questões da amostra)", "sampleAreas": [["Sequências", "4/5"], ["Números", "3/4"], ["Lógica", "3/4"], ["Verbal", "2/4"], ["Espacial", "2/3"]], "correctAns": "Resposta certa", "footer": "Limites de justiça cultural: este teste não é “culture-fair” (livre de cultura) nem foi normatizado em nenhum país. Os itens verbais foram adaptados para cada idioma (por exemplo, a sequência de letras indica o alfabeto usado e, em espanhol, exclui a Ñ), mas vocabulário, escolaridade, familiaridade com testes e com o idioma influenciam o resultado. Por isso, pontuações em idiomas ou países diferentes não são diretamente comparáveis, e nenhuma faixa aqui deve ser lida como medida clínica ou oficial de inteligência. Estimativa de entretenimento, 16+.", "timeout": "Tempo esgotado — resultado calculado com as respostas dadas."}, "es": {"htmlLang": "es", "title": "Test de CI — estimación divertida (PT-BR / ES / EN)", "h1": "🧠 Test de CI — ¿cuánto estimas?", "intro": "20 preguntas originales de secuencias, números, lógica, palabras y razonamiento espacial. Unos 15 minutos, sin registro. Tiempo máximo: 20 minutos.", "priceTitle": "Precio claro, antes de empezar:", "priceBody": "hacer el test y ver tu banda estimada y tu categoría es gratis. El informe completo en PDF (número estimado, percentil aproximado, rendimiento por área, respuestas explicadas de las 20 preguntas, plan de entrenamiento de 7 días y certificado de participación) cuesta {price}, pago único vía Hotmart, garantía de 7 días, sin suscripción. El PDF se envía por correo en un máximo de 24 h tras confirmarse el pago y tu código de resultado.", "warn": "⚠️ Entretenimiento y autoconocimiento: es una estimación, no es un CI oficial ni clínico, no diagnostica nada y no sirve para la escuela, el empleo ni Mensa. Una evaluación oficial solo puede hacerla un psicólogo habilitado con un instrumento normado. Para mayores de 16 años.", "start": "Empezar el test gratis", "question": "Pregunta {n} de 20", "teaserH": "Tu resultado estimado (gratis)", "teaserNote": "Banda estimada a partir de 20 preguntas respondidas sin supervisión. El número estimado exacto, el percentil aproximado, las áreas fuertes/débiles y las respuestas explicadas están en el informe completo.", "catVeryHigh": "Categoría estimada: muy por encima de la media", "catHigh": "Categoría estimada: por encima de la media", "catMid": "Categoría estimada: dentro de la media", "catLow": "Categoría estimada: por debajo de la media", "catVeryLow": "Categoría estimada: muy por debajo de la media (test corto: no saques conclusiones solo con esto)", "payH": "Informe completo en PDF", "payBody": "Informe completo: {price} · pago único vía Hotmart · garantía de 7 días · PDF por correo en un máximo de 24 h tras el pago. Incluye número estimado, percentil aproximado, rendimiento por área, respuestas explicadas, plan de entrenamiento de 7 días y certificado de participación (no oficial).", "codeLabel": "Tu código de resultado (guárdalo y envíalo después de la compra):", "codeHelp": "Después de pagar, envía este código junto con el nombre que debe aparecer en el informe, respondiendo al correo de la compra / por el canal indicado en Hotmart. Con él generamos tu PDF: sin el código no podemos reconstruir tus respuestas.", "copy": "Copiar código", "copied": "Código copiado ✓", "checkout": "Desbloquear informe — {price}", "checkoutOff": "Pago aún no activado — {price} (falta insertar el enlace de Hotmart)", "sampleBtn": "Ver muestra del informe de pago", "redo": "Repetir el test", "back": "Volver", "sampleH": "Muestra del informe completo (ejemplo ficticio)", "sampleNote": "Ejemplo ilustrativo: María Ejemplo (nombre ficticio), 14/20 aciertos. En el informe de pago, esto va en un PDF personalizado con tu nombre, las respuestas explicadas de las 20 preguntas y el certificado de participación.", "sampleScore": "CI estimado: 112 (14/20 aciertos)", "samplePct": "Percentil aproximado: 79 (estimación; fórmula 70 + 3 × aciertos, rango 70–130, sin muestra de calibración).", "areaCol": "Área", "hitsCol": "Aciertos", "keyH": "Respuestas explicadas (3 primeras preguntas de la muestra)", "sampleAreas": [["Secuencias", "4/5"], ["Números", "3/4"], ["Lógica", "3/4"], ["Verbal", "2/4"], ["Espacial", "2/3"]], "correctAns": "Respuesta correcta", "footer": "Límites de equidad cultural: este test no es «culture-fair» (libre de cultura) ni ha sido normado en ningún país. Los ítems verbales se adaptaron a cada idioma (por ejemplo, la secuencia de letras indica el alfabeto usado y, en español, excluye la Ñ), pero el vocabulario, la escolaridad y la familiaridad con los tests y con el idioma influyen en el resultado. Por eso, las puntuaciones en idiomas o países distintos no son directamente comparables, y ninguna banda aquí debe leerse como medida clínica u oficial de la inteligencia. Estimación de entretenimiento, 16+.", "timeout": "Tiempo agotado: resultado calculado con las respuestas dadas."}, "en": {"htmlLang": "en", "title": "IQ Test — a fun estimate (PT-BR / ES / EN)", "h1": "🧠 IQ Test — what do you estimate?", "intro": "20 original questions on sequences, numbers, logic, words and spatial reasoning. About 15 minutes, no sign-up. Maximum time: 20 minutes.", "priceTitle": "Clear price, before you start:", "priceBody": "taking the test and seeing your estimated band and category is free. The full PDF report (estimated number, approximate percentile, performance by area, explained answer key for all 20 questions, a 7-day training plan and a participation certificate) costs {price}, one-off payment via Hotmart, 7-day guarantee, no subscription. The PDF is emailed within 24 hours after payment is confirmed and you send your result code.", "warn": "⚠️ Entertainment and self-knowledge: this is an estimate, not an official or clinical IQ score. It diagnoses nothing and is not valid for school, employment or Mensa. An official assessment requires a qualified psychologist using a normed instrument. Ages 16+.", "start": "Start the free test", "question": "Question {n} of 20", "teaserH": "Your estimated result (free)", "teaserNote": "Estimated band from 20 unsupervised questions. The exact estimated number, approximate percentile, strongest/weakest areas and the explained answer key are in the full report.", "catVeryHigh": "Estimated category: well above average", "catHigh": "Estimated category: above average", "catMid": "Estimated category: within the average range", "catLow": "Estimated category: below average", "catVeryLow": "Estimated category: well below average (short test — do not draw conclusions from this alone)", "payH": "Full PDF report", "payBody": "Full report: {price} · one-off payment via Hotmart · 7-day guarantee · PDF by email within 24 hours after payment. Includes the estimated number, approximate percentile, performance by area, explained answer key, a 7-day training plan and a participation certificate (not official).", "codeLabel": "Your result code (keep it and send it after purchase):", "codeHelp": "After paying, send this code together with the name to print on the report, by replying to the purchase email / via the channel shown on Hotmart. We generate your PDF from it — without the code we cannot reconstruct your answers.", "copy": "Copy code", "copied": "Code copied ✓", "checkout": "Unlock the report — {price}", "checkoutOff": "Checkout not yet active — {price} (Hotmart link to be inserted)", "sampleBtn": "See a sample of the paid report", "redo": "Retake the test", "back": "Back", "sampleH": "Sample of the full report (fictional example)", "sampleNote": "Illustrative example: Jane Example (fictional name), 14/20 correct. In the paid report this comes as a personalised PDF with your name, the explained answer key for all 20 questions and the participation certificate.", "sampleScore": "Estimated IQ: 112 (14/20 correct)", "samplePct": "Approximate percentile: 79 (an estimate; formula 70 + 3 × correct answers, capped at 70–130, no calibration sample).", "areaCol": "Area", "hitsCol": "Correct", "keyH": "Explained answer key (first 3 sample questions)", "sampleAreas": [["Sequences", "4/5"], ["Numbers", "3/4"], ["Logic", "3/4"], ["Verbal", "2/4"], ["Spatial", "2/3"]], "correctAns": "Correct answer", "footer": "Culture-fair limits: this test is not culture-fair and has not been normed in any country. Verbal items were adapted for each language (for example, the letter sequence states the alphabet used and, in Spanish, excludes Ñ), but vocabulary, schooling, and familiarity with tests and with the language all affect the result. Scores in different languages or countries are therefore not directly comparable, and no band here should be read as a clinical or official measure of intelligence. Entertainment estimate, ages 16+.", "timeout": "Time is up — result calculated from the answers given."}}};
+const PRICES = DATA.prices;      // {pt:"R$ 14,90", es:"€4,99", en:"US$4.99"}
+const AREAS = DATA.areas;        // {lang:{seq,num,log,verb,spat}}
+const QUESTIONS = DATA.questions;// {lang:[[area,pergunta,[opções],certa,explicação] x20]}
+const UI = DATA.ui;              // {lang:{...textos da interface}}
+
+let lang = "pt";
+let idx = 0;
+let answers = new Array(20).fill(null); // 0-3 = A-D, null = em branco
+let secs = 20 * 60;
+let tick = null;
+let finished = false;
+let resultCode = "";
+let sampleReturn = "intro";
+
+function t(key) { return UI[lang][key]; }
+function fill(str) { return String(str).replace("{price}", PRICES[lang]); }
+function $(id) { return document.getElementById(id); }
+
+function checkoutReady() {
+  return /^https?:\/\//.test(CHECKOUT[lang] || "");
+}
+
+function renderStatic() {
+  document.documentElement.lang = t("htmlLang");
+  document.title = t("title");
+  ["pt", "es", "en"].forEach(function (l) {
+    $("lang-" + l).setAttribute("aria-pressed", l === lang ? "true" : "false");
+  });
+  $("t-h1").textContent = t("h1");
+  $("t-intro").textContent = t("intro");
+  $("t-priceTitle").textContent = t("priceTitle");
+  $("t-priceBody").textContent = fill(t("priceBody"));
+  $("t-warn").textContent = t("warn");
+  $("t-start").textContent = t("start");
+  $("t-sampleBtn1").textContent = t("sampleBtn");
+  $("t-teaserH").textContent = t("teaserH");
+  $("t-timeout").textContent = t("timeout");
+  $("t-teaserNote").textContent = t("teaserNote");
+  $("t-payH").textContent = t("payH");
+  $("t-payBody").textContent = fill(t("payBody"));
+  $("t-codeLabel").textContent = t("codeLabel");
+  $("t-codeHelp").textContent = t("codeHelp");
+  $("t-copy").textContent = t("copy");
+  $("t-sampleBtn2").textContent = t("sampleBtn");
+  $("t-redo").textContent = t("redo");
+  const btn = $("checkoutBtn");
+  if (checkoutReady()) {
+    btn.disabled = false;
+    btn.textContent = fill(t("checkout"));
+  } else {
+    btn.disabled = true; // placeholder: compra desativada, sem simulação
+    btn.textContent = fill(t("checkoutOff"));
+  }
+  // Amostra fictícia do relatório (14/20) no idioma atual
+  $("t-sampleH").textContent = t("sampleH");
+  $("t-sampleNote").textContent = t("sampleNote");
+  $("t-sampleScore").textContent = t("sampleScore");
+  $("t-samplePct").textContent = t("samplePct");
+  $("t-areaCol").textContent = t("areaCol");
+  $("t-hitsCol").textContent = t("hitsCol");
+  $("t-keyH").textContent = t("keyH");
+  $("t-back").textContent = t("back");
+  $("sampleAreas").innerHTML = t("sampleAreas").map(function (row) {
+    return "<tr><td>" + row[0] + "</td><td>" + row[1] + "</td></tr>";
+  }).join("");
+  $("sampleKey").innerHTML = QUESTIONS[lang].slice(0, 3).map(function (q, j) {
+    return "<p><strong>" + (j + 1) + ".</strong> " + q[1] + "<br>" +
+      t("correctAns") + ": <strong>" + "ABCD"[q[3]] + ") " + q[2][q[3]] +
+      "</strong> — " + q[4] + "</p>";
+  }).join("");
+  $("t-footer").textContent = t("footer");
+}
+
+function setLang(newLang) {
+  if (!UI[newLang]) return;
+  lang = newLang;
+  renderStatic();
+  if (!$("quiz").classList.contains("hide")) showQuestion();
+  if (finished) showTeaser(false);
+}
+
+function start() {
+  $("intro").classList.add("hide");
+  $("sample").classList.add("hide");
+  $("quiz").classList.remove("hide");
+  idx = 0;
+  answers = new Array(20).fill(null);
+  secs = 20 * 60;
+  finished = false;
+  updateTimer();
+  clearInterval(tick);
+  tick = setInterval(function () {
+    secs -= 1;
+    updateTimer();
+    if (secs <= 0) finish(true);
+  }, 1000);
+  showQuestion();
+}
+
+function updateTimer() {
+  const s = Math.max(0, secs);
+  $("timer").textContent =
+    String(Math.floor(s / 60)).padStart(2, "0") + ":" +
+    String(s % 60).padStart(2, "0");
+}
+
+function showQuestion() {
+  const q = QUESTIONS[lang][idx];
+  $("qnum").textContent = t("question").replace("{n}", idx + 1);
+  $("qarea").textContent = AREAS[lang][q[0]];
+  $("prog").style.width = (idx / 20 * 100) + "%";
+  $("progwrap").setAttribute("aria-valuenow", idx);
+  $("qtext").textContent = q[1];
+  const box = $("opts");
+  box.innerHTML = "";
+  q[2].forEach(function (opt, j) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.textContent = "ABCD"[j] + ") " + opt;
+    b.onclick = function () {
+      answers[idx] = j;
+      idx += 1;
+      if (idx < 20) showQuestion(); else finish(false);
+    };
+    box.appendChild(b);
+  });
+}
+
+function correctCount() {
+  return answers.filter(function (a, j) {
+    return a !== null && a === QUESTIONS[lang][j][3];
+  }).length;
+}
+
+/* Código de resultado — formato documentado em codigo-resultado.md.
+   Deve permanecer idêntico a encode_code() em qi_relatorio_gerador.py. */
+function encodeCode(language, ans) {
+  const BASE36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const langIdx = { pt: 0, es: 1, en: 2 }[language];
+  const correct = ans.filter(function (a, j) {
+    return a !== null && a === QUESTIONS[language][j][3];
+  }).length;
+  let aVal = 0n;
+  ans.forEach(function (a) { aVal = aVal * 5n + BigInt(a === null ? 4 : a); });
+  const header = BigInt(((1 * 3 + langIdx) * 21) + correct); // versão 1
+  const payload = header * (5n ** 20n) + aVal;
+  let p = payload;
+  const chars = [];
+  for (let k = 0; k < 11; k++) {
+    chars.push(BASE36[Number(p % 36n)]);
+    p = p / 36n;
+  }
+  const body = chars.reverse().join("");
+  const check = BASE36[Number(((payload >> 32n) ^ payload ^ (payload >> 16n) ^ 0x51n) % 36n)];
+  return "QI-" + body.slice(0, 6) + "-" + body.slice(6) + check;
+}
+
+function categoryText(est) {
+  if (est >= 120) return t("catVeryHigh");
+  if (est >= 110) return t("catHigh");
+  if (est >= 90) return t("catMid");
+  if (est >= 80) return t("catLow");
+  return t("catVeryLow");
+}
+
+function showTeaser(timedOut) {
+  const ok = correctCount();
+  const est = Math.max(70, Math.min(130, 70 + 3 * ok));
+  const lo = Math.max(70, est - 7);
+  const hi = Math.min(130, est + 7);
+  $("band").textContent = lo + " – " + hi;
+  $("cat").textContent = categoryText(est);
+  if (timedOut) $("t-timeout").classList.remove("hide");
+  resultCode = encodeCode(lang, answers);
+  $("resultCode").textContent = resultCode;
+}
+
+function finish(timedOut) {
+  if (finished) return;
+  finished = true;
+  clearInterval(tick);
+  $("quiz").classList.add("hide");
+  $("teaser").classList.remove("hide");
+  $("paywall").classList.remove("hide");
+  showTeaser(timedOut);
+  window.scrollTo(0, 0);
+}
+
+function goCheckout() {
+  if (!checkoutReady()) return; // placeholder: nunca simula uma compra
+  window.location.href = CHECKOUT[lang];
+}
+
+function copyCode() {
+  const done = function () { $("t-copy").textContent = t("copied"); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(resultCode).then(done, function () {});
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = resultCode;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { /* código visível p/ copiar à mão */ }
+    document.body.removeChild(ta);
+  }
+}
+
+function showSample(from) {
+  sampleReturn = from;
+  $("intro").classList.add("hide");
+  $("teaser").classList.add("hide");
+  $("paywall").classList.add("hide");
+  $("sample").classList.remove("hide");
+  window.scrollTo(0, 0);
+}
+
+function hideSample() {
+  $("sample").classList.add("hide");
+  if (sampleReturn === "teaser" && finished) {
+    $("teaser").classList.remove("hide");
+    $("paywall").classList.remove("hide");
+  } else {
+    $("intro").classList.remove("hide");
+  }
+}
+
+renderStatic();
+</script>
+</body>
+</html>
