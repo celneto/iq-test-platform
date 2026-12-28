@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Currículo Europeu Automático — padrão Europass, PDF em minutos</title>
+<meta name="description" content="Preencha as suas respostas, veja a pré-visualização no padrão europeu (inspirado no Europass) e descarregue o PDF profissional em minutos, logo após o pagamento. Pagamento único em euros, garantia de 7 dias.">
+<style>
+:root{
+  --ink:#14213d; --ink-2:#1d2c4e; --gold:#b08d4f; --gold-2:#c6a15b;
+  --ivory:#f7f4ee; --paper:#fffdf8; --line:#e3dccb; --muted:#6b7280; --text:#232936;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--sans);background:var(--ivory);color:var(--text);margin:0;padding:0 20px 64px;line-height:1.55;
+  background-image:radial-gradient(1100px 480px at 50% -120px,rgba(176,141,79,.14),transparent 65%)}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* ---------- Cabeçalho ---------- */
+header{text-align:center;padding:56px 16px 8px}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 14px}
+header h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,58px);line-height:1.08;color:var(--ink);margin:0}
+header h1 em{font-style:italic;color:var(--gold)}
+.lede{max-width:640px;margin:18px auto 0;color:#4b5563;font-size:16.5px}
+.rule-orn{display:flex;align-items:center;gap:14px;max-width:340px;margin:26px auto 0;color:var(--gold)}
+.rule-orn::before,.rule-orn::after{content:"";flex:1;border-top:1px solid var(--line)}
+.rule-orn span{font-size:9px;letter-spacing:.2em}
+.steps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 6px}
+.steps span{font-size:12.5px;letter-spacing:.06em;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.steps b{color:var(--gold);font-family:var(--serif);font-weight:400;margin-right:7px}
+.price{max-width:760px;margin:22px auto 0;text-align:center;background:var(--ink);color:#e9e2d0;
+  border-radius:14px;padding:18px 24px;font-size:15px;box-shadow:0 18px 40px -18px rgba(20,33,61,.55)}
+.price strong{color:var(--gold-2);font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:.02em}
+.warn{max-width:760px;margin:14px auto 0;text-align:center;color:#7a6a45;font-size:13.5px;padding:0 12px}
+.warn strong{color:#5f532f}
+
+/* ---------- Layout ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:34px 34px 28px;
+  box-shadow:0 24px 50px -30px rgba(20,33,61,.35)}
+.card h2{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--ink);margin:30px 0 16px;
+  display:flex;align-items:baseline;gap:12px}
+.card h2:first-child{margin-top:0}
+.card h2 .n{font-size:12px;letter-spacing:.18em;color:var(--gold);border:1px solid var(--line);
+  border-radius:999px;width:26px;height:26px;line-height:24px;text-align:center;flex:none;transform:translateY(2px)}
+label{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a7a55;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--text);font:inherit;font-size:15px;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#b6b0a1}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(198,161,91,.22)}
+textarea{resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.exp,.formacao{border:1px solid var(--line);border-radius:14px;padding:6px 18px 16px;margin-bottom:16px;background:#fff}
+.remove{background:none;border:0;color:#a39a83;font:inherit;font-size:12.5px;letter-spacing:.08em;
+  text-transform:uppercase;cursor:pointer;padding:10px 0 0}
+.remove:hover{color:#9a3b3b}
+.add{width:100%;background:none;border:1px dashed #cfc4a6;color:var(--ink);border-radius:12px;
+  padding:13px;font:inherit;font-size:14px;letter-spacing:.04em;cursor:pointer;transition:.15s}
+.add:hover{border-color:var(--gold);background:rgba(176,141,79,.07)}
+
+/* Modelos */
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tpl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 10px 13px;cursor:pointer;
+  font:inherit;text-align:center;transition:.15s;color:var(--text)}
+.tpl .mini{display:block;height:54px;border-radius:6px;margin:0 auto 11px;width:44px;position:relative;overflow:hidden;
+  border:1px solid #e7e1d2;background:#fff;box-shadow:0 4px 10px -6px rgba(20,33,61,.4)}
+.tpl .mini::before{content:"";position:absolute;left:7px;right:7px;top:20px;height:2px;background:#ddd5bf;
+  box-shadow:0 7px 0 #e9e3d2,0 14px 0 #e9e3d2,0 21px 0 #efe9da}
+.tpl .mini.c::after{content:"";position:absolute;left:7px;right:16px;top:8px;height:5px;background:var(--ink);
+  box-shadow:0 7px 0 -1px var(--gold)}
+.tpl .mini.m::after{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:var(--ink);
+  border-bottom:2px solid var(--gold)}
+.tpl .mini.i::after{content:"";position:absolute;left:14px;right:14px;top:9px;height:4px;background:#cbbd97}
+.tpl .tname{font-family:var(--serif);font-size:16px;color:var(--ink);display:block}
+.tpl .tdesc{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+.tpl:hover{border-color:var(--gold-2)}
+.tpl.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 14px 28px -18px rgba(176,141,79,.7)}
+
+/* Pagamento */
+.consent{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;letter-spacing:0;text-transform:none;
+  font-weight:400;color:#4b5563;margin:6px 0 18px;cursor:pointer}
+.consent input{width:auto;margin-top:3px;accent-color:var(--ink)}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px 22px;font:inherit;font-size:15.5px;
+  letter-spacing:.03em;cursor:pointer;transition:.15s;margin:10px 0}
+.btn-buy{background:var(--ink);color:#f3ecd9;box-shadow:0 16px 32px -16px rgba(20,33,61,.7)}
+.btn-buy:hover{background:var(--ink-2);transform:translateY(-1px)}
+.btn-buy b{color:var(--gold-2);font-weight:600}
+.btn-send{background:none;border:1px solid var(--gold);color:var(--ink)}
+.btn-send:hover{background:rgba(176,141,79,.09)}
+.btn-lock{background:#f1ecdf;color:#a39a83;cursor:not-allowed;font-size:13.5px;padding:12px}
+.muted{color:var(--muted);font-size:13.5px}
+#msg{color:#8a5a1d;font-size:14px;min-height:1.2em}
+footer{text-align:center;color:#a39a83;font-size:12.5px;letter-spacing:.08em;margin-top:48px}
+.btn-download{background:linear-gradient(135deg,#b08d4f,#c6a15b);color:#14213d;font-weight:700;
+  box-shadow:0 16px 32px -16px rgba(176,141,79,.8)}
+.btn-download:hover{transform:translateY(-1px)}
+#printCv{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  body{padding:0;background:#fff}
+  .wrap{display:none!important}
+  #printCv{display:block}
+  #printCv #cvPrint{background:#fff;color:#232936;padding:52px 54px 58px;font-size:14px;line-height:1.6}
+  #printCv .locked{filter:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+
+/* ---------- Score gratuito ---------- */
+#scoreCard{background:var(--ink);color:#e9e2d0;border-radius:18px;padding:26px 28px 20px;margin-bottom:22px;
+  box-shadow:0 24px 50px -28px rgba(20,33,61,.65);border:1px solid rgba(198,161,91,.45)}
+#scoreCard .sc-eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2);font-weight:600;margin:0}
+#scoreCard .sc-main{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:8px 0 2px}
+#scorePct{font-family:var(--serif);font-size:56px;line-height:1;color:#f7f2e4}
+#scoreLabel{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);font-weight:700;
+  border:1px solid rgba(198,161,91,.6);border-radius:999px;padding:5px 13px}
+#scoreCard .sc-sub{font-size:13.5px;color:#b9c2d6;margin:4px 0 14px}
+.sc-bar{height:12px;border-radius:999px;background:rgba(247,242,228,.16);overflow:hidden}
+#scoreFill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#b08d4f,#e3c98a);transition:width .45s ease}
+.sc-scale{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;color:#8f9bb5;margin:6px 2px 16px;text-transform:uppercase}
+#scoreRows{border-top:1px solid rgba(198,161,91,.28);padding-top:12px}
+.sc-row{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:7px 0;border-bottom:1px solid rgba(247,242,228,.08);font-size:13.5px}
+.sc-row:last-child{border-bottom:0}
+.sc-row .sc-name{color:#f3ecd9}
+.sc-row .sc-pts{font-family:var(--serif);color:var(--gold-2);white-space:nowrap}
+.sc-row .sc-tip{grid-column:1/-1;color:#aeb9cf;font-size:12.5px}
+.sc-row .sc-tip b{color:#e3c98a;font-weight:600}
+#scoreCard .sc-note{font-size:12.5px;color:#aeb9cf;margin:14px 0 4px;line-height:1.5}
+#scoreCard .sc-note strong{color:#f3ecd9}
+
+/* ---------- Pré-visualização: o documento ---------- */
+#previewWrap{position:sticky;top:24px}
+.pv-label{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 12px}
+.pv-label span:first-child{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.pv-label span:last-child{font-family:var(--serif);font-style:italic;color:#a39a83;font-size:13.5px}
+#cv{background:#fff;color:#232936;border-radius:4px;padding:52px 54px 58px;min-height:720px;position:relative;
+  overflow:hidden;font-size:14px;line-height:1.6;box-shadow:0 34px 70px -34px rgba(20,33,61,.5),0 2px 8px rgba(20,33,61,.08)}
+#cv .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+#cv .wm span{transform:rotate(-30deg);font-family:var(--serif);font-size:40px;letter-spacing:.14em;
+  color:rgba(176,141,79,.20);white-space:nowrap}
+#cv h1{margin:0;font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.15;color:var(--ink)}
+#cv .cargo{font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:9px 0 0}
+#cv .contato{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.02em}
+#cv h3{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);
+  margin:30px 0 13px;padding-bottom:8px;border-bottom:1px solid #e7e0cd;position:relative}
+#cv h3::after{content:"";position:absolute;left:0;bottom:-1px;width:42px;border-bottom:2px solid var(--gold)}
+#cv p{margin:0;color:#3c4353}
+#cv .job{margin-bottom:18px}
+#cv .job-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+#cv .item{font-family:var(--serif);font-size:16.5px;color:var(--ink)}
+#cv .datas{font-size:11.5px;letter-spacing:.14em;color:var(--gold);white-space:nowrap;text-transform:uppercase}
+#cv .empresa{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8a7a55;margin:2px 0 7px}
+#cv ul{margin:0;padding:0;list-style:none}
+#cv li{position:relative;padding-left:18px;margin:3px 0;color:#3c4353}
+#cv li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+#cv .skills{color:#3c4353}
+#cv .skills b{color:var(--gold);font-weight:400;padding:0 5px}
+#cv .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;color:#3c4353}
+#cv .duo .lvl{color:var(--muted)}
+.locked{filter:blur(3.5px);user-select:none}
+
+/* Clássico */
+#cv.classico .head{border-bottom:3px double var(--gold);padding-bottom:20px}
+/* Moderno */
+#cv.moderno{padding-top:0}
+#cv.moderno .band{background:var(--ink);margin:0 -54px 6px;padding:44px 54px 30px;border-bottom:3px solid var(--gold)}
+#cv.moderno .band h1{color:#f7f2e4;font-family:var(--sans);font-weight:300;letter-spacing:.01em}
+#cv.moderno .band .cargo{color:var(--gold-2)}
+#cv.moderno .band .contato{color:#b9c2d6}
+#cv.moderno .item{font-family:var(--sans);font-weight:600;font-size:15.5px}
+/* Minimalista */
+#cv.minimalista{font-family:var(--serif);text-align:center;padding-left:64px;padding-right:64px}
+#cv.minimalista h1{font-size:30px;letter-spacing:.06em}
+#cv.minimalista .cargo{letter-spacing:.34em}
+#cv.minimalista h3{border-bottom:0;text-align:center;margin-top:34px}
+#cv.minimalista h3::after{left:50%;transform:translateX(-50%);width:30px;bottom:0}
+#cv.minimalista .job-head{justify-content:center;flex-direction:column;gap:1px}
+#cv.minimalista li{padding-left:0}
+#cv.minimalista li::before{content:""}
+#cv.minimalista .duo{grid-template-columns:1fr;text-align:center}
+#cv.minimalista p,#cv.minimalista li{color:#4a4f5a}
+@media(max-width:560px){#cv{padding:36px 26px 42px}#cv.moderno .band{margin:0 -26px 6px;padding:34px 26px 24px}
+  #cv.minimalista{padding-left:30px;padding-right:30px}.card{padding:26px 20px}}
+</style></head><body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Currículo europeu · padrão Europass</p>
+  <h1>Currículo Europeu <em>Automático</em></h1>
+  <p class="lede">Preencha as suas respostas, escolha o modelo e veja a pré-visualização e o <strong>score gratuito do seu CV</strong> na hora. Estrutura europeia inspirada no Europass: dados pessoais, experiência profissional, educação e formação, línguas com níveis QECR (A1–C2), competências digitais e carta de condução. Depois do pagamento, <strong>descarregue o PDF final limpo em minutos</strong>, direto nesta página — sem esperar por e-mail.</p>
+  <div class="rule-orn"><span>◆</span></div>
+  <div class="steps">
+    <span><b>I</b>Preencha</span><span><b>II</b>Veja a pré-visualização</span>
+    <span><b>III</b>Pague</span><span><b>IV</b>Descarregue o PDF em minutos</span>
+  </div>
+  <p class="price" id="priceBox"></p>
+  <p class="warn">Ferramenta de preparação, independente e não afiliada à Comissão Europeia nem ao portal Europass oficial (que é gratuito). Um currículo bem apresentado ajuda, mas <strong>não garante emprego nem entrevista</strong>. Escreva apenas informações verdadeiras — o PDF é gerado a partir das suas respostas, sem inventar experiência.</p>
+</header>
+
+<div class="grid">
+<div class="card">
+<h2><span class="n">1</span>Dados pessoais</h2>
+<label>Nome completo *</label><input id="nome" placeholder="Ex.: Maria Silva">
+<label>Função pretendida</label><input id="cargo" placeholder="Ex.: Rececionista de hotel">
+<div class="row"><div><label>E-mail *</label><input id="email" type="email" placeholder="voce@email.com"></div>
+<div><label>Telemóvel</label><input id="telefone" placeholder="+351 912 345 678"></div></div>
+<label>Morada (localidade, país)</label><input id="cidade" placeholder="Ex.: Lisboa, Portugal">
+<div class="row"><div><label>Nacionalidade</label><input id="nacionalidade" placeholder="Ex.: Portuguesa"></div><div><label>Data de nascimento (opcional)</label><input id="nascimento" type="date"></div></div>
+<label>Apresentação pessoal (2–4 frases)</label><textarea id="resumo" rows="3" placeholder="Quem é, experiência principal e o que procura."></textarea>
+
+<h2><span class="n">2</span>Experiência profissional</h2>
+<div id="expList"></div>
+<button type="button" class="add" onclick="addExp()">+ Adicionar experiência</button>
+
+<h2><span class="n">3</span>Educação e formação</h2>
+<div id="formList"></div>
+<button type="button" class="add" onclick="addForm()">+ Adicionar educação/formação</button>
+
+<h2><span class="n">4</span>Competências, línguas e cursos</h2>
+<label>Competências (separadas por vírgula)</label><input id="competencias" placeholder="Atendimento ao cliente, trabalho em equipa, organização">
+<label>Competências linguísticas — QECR (uma por linha: Língua — nível A1 a C2 ou Nativo)</label><textarea id="linguas" rows="2" placeholder="Português — Nativo&#10;Inglês — B2"></textarea>
+<label>Certificações e cursos (um por linha)</label><textarea id="certificacoes" rows="2"></textarea>
+<label>Competências digitais</label><input id="digitais" placeholder="Ex.: Microsoft Office, e-mail, redes sociais, caixa POS">
+<label>Carta de condução</label><input id="carta" placeholder="Ex.: B">
+
+<h2><span class="n">5</span>Modelo</h2>
+<div class="tpls">
+<button type="button" class="tpl on" data-t="classico" onclick="setTpl('classico')"><span class="mini c"></span><span class="tname">Clássico</span><span class="tdesc">Serifado, atemporal</span></button>
+<button type="button" class="tpl" data-t="moderno" onclick="setTpl('moderno')"><span class="mini m"></span><span class="tname">Moderno</span><span class="tdesc">Faixa marinho e ouro</span></button>
+<button type="button" class="tpl" data-t="minimalista" onclick="setTpl('minimalista')"><span class="mini i"></span><span class="tname">Minimalista</span><span class="tdesc">Centrado, essencial</span></button>
+</div>
+
+<h2><span class="n">6</span>Pagar e receber</h2>
+<label class="consent"><input type="checkbox" id="consent"> <span>Autorizo o tratamento destes dados apenas para gerar e enviar o meu currículo, nos termos do RGPD, e a sua eliminação após 90 dias. Confirmo que as informações são verdadeiras.</span></label>
+<button type="button" class="btn btn-buy" id="buyBtn" onclick="goCheckout()"></button>
+<label>Código da compra (do e-mail da Hotmart)</label><input id="code" placeholder="HP1234567890" autocomplete="off">
+<button type="button" class="btn btn-lock" id="downloadBtn" disabled onclick="downloadPdf()">🔒 Descarregar PDF (introduza o código da compra)</button>
+<button type="button" class="btn btn-send" onclick="sendOrder()">Enviar cópia do pedido (auditoria/suporte)</button>
+<p class="muted"><strong>PDF pronto em minutos, logo após o pagamento:</strong> 1) preencha e veja a pré-visualização no ecrã. 2) Pague na Hotmart (as respostas ficam guardadas neste dispositivo). 3) Volte aqui, introduza o código da compra (HP + números) e o mesmo e-mail da compra — verificamos o pagamento na Hotmart e a descarga desbloqueia na hora, sem marca de água e com o contacto nítido. Ao descarregar, escolha <strong>“Guardar como PDF”</strong> na janela de impressão. Se algo falhar, envie a cópia do pedido e tratamos por e-mail o mais rápido possível (meta: 10 minutos em horário de apoio). Garantia de 7 dias, sem prejuízo dos direitos do consumidor na UE. Suporte: resolveburocracias@gmail.com</p>
+<p id="msg"></p>
+</div>
+
+<div id="previewWrap">
+<div id="scoreCard" aria-live="polite">
+<p class="sc-eyebrow">Análise gratuita · em tempo real</p>
+<div class="sc-main"><span id="scorePct">0%</span><span id="scoreLabel">Fraco</span></div>
+<p class="sc-sub"><strong style="color:#f3ecd9">Score do seu CV</strong> — probabilidade estimada de passar na triagem inicial do RH, calculada das suas respostas enquanto preenche.</p>
+<div class="sc-bar"><div id="scoreFill"></div></div>
+<div class="sc-scale"><span>Fraco</span><span>Regular</span><span>Bom</span><span>Excelente</span></div>
+<div id="scoreRows"></div>
+<p class="sc-note"><strong>Estimativa gratuita</strong> baseada na completude e clareza das suas respostas. <strong>Não é garantia de aceitação pelo RH nem de entrevista</strong> — cada empresa decide. Use as dicas acima para subir o score antes de pagar.</p>
+</div>
+<div class="pv-label"><span>Pré-visualização</span><span>o PDF final vai limpo, sem marca de água</span></div>
+<div id="cv" class="classico"></div>
+<div id="printCv"></div>
+<p class="muted" style="margin-top:14px">Documento A4 com texto selecionável, legível por sistemas de triagem (ATS). O contacto aparece desfocado aqui e nítido no PDF final.</p>
+</div>
+</div>
+<footer>CURRÍCULO EUROPEU AUTOMÁTICO · PAGAMENTO ÚNICO · GARANTIA DE 7 DIAS</footer>
+</div>
+<script>
+// === Substituir pelo link real de checkout Hotmart após criar o produto ===
+const CHECKOUT = "SUBSTITUIR_LINK_HOTMART_CV_EU";
+const BACKEND = "https://cv-automatico-verificacao.celsoferreiraneto.workers.dev"; // URL do Worker Cloudflare, ex.: https://cv-automatico-verificacao.<conta>.workers.dev
+const PRICE = "9,99 €";
+const SUPPORT = "resolveburocracias@gmail.com";
+let template = "classico";
+
+document.getElementById("priceBox").innerHTML =
+  "<strong>" + PRICE + "</strong> &nbsp;·&nbsp; pagamento único, garantia de 7 dias, sem assinatura.<br>Pré-visualização grátis; <b>PDF pronto em minutos</b>, logo após o pagamento — download imediato nesta página.";
+document.getElementById("buyBtn").innerHTML = "Pagar <b>" + PRICE + "</b> na Hotmart";
+
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function val(id){return document.getElementById(id).value.trim()}
+function lines(id){return val(id).split("\n").map(s=>s.trim()).filter(Boolean)}
+
+function expBlock(d){
+  d = d || {};
+  const div = document.createElement("div"); div.className = "exp";
+  div.innerHTML =
+    '<div class="row"><div><label>Cargo</label><input class="e-cargo" value="'+esc(d.cargo)+'"></div>' +
+    '<div><label>Empregador</label><input class="e-empresa" value="'+esc(d.empresa)+'"></div></div>' +
+    '<div class="row"><div><label>De (mm/aaaa)</label><input class="e-inicio" value="'+esc(d.inicio)+'" placeholder="03/2022"></div>' +
+    '<div><label>Até (mm/aaaa ou Atual)</label><input class="e-fim" value="'+esc(d.fim)+'" placeholder="Atual"></div></div>' +
+    '<label>Principais atividades e responsabilidades (uma por linha)</label><textarea class="e-tarefas" rows="3">'+esc((d.tarefas||[]).join("\n"))+'</textarea>' +
+    '<button type="button" class="remove" onclick="this.parentElement.remove();update()">Remover experiência</button>';
+  return div;
+}
+function formBlock(d){
+  d = d || {};
+  const div = document.createElement("div"); div.className = "formacao";
+  div.innerHTML =
+    '<div class="row"><div><label>Qualificação / curso</label><input class="f-curso" value="'+esc(d.curso)+'"></div>' +
+    '<div><label>Instituição</label><input class="f-inst" value="'+esc(d.instituicao)+'"></div></div>' +
+    '<label>Conclusão (mm/aaaa)</label><input class="f-ano" value="'+esc(d.ano)+'" placeholder="06/2020">' +
+    '<button type="button" class="remove" onclick="this.parentElement.remove();update()">Remover formação</button>';
+  return div;
+}
+function addExp(d){document.getElementById("expList").appendChild(expBlock(d));bind();update()}
+function addForm(d){document.getElementById("formList").appendChild(formBlock(d));bind();update()}
+function setTpl(t){template=t;document.querySelectorAll(".tpl").forEach(b=>b.classList.toggle("on",b.dataset.t===t));update()}
+
+function collect(){
+  const experiencia = [...document.querySelectorAll(".exp")].map(div=>({
+    cargo: div.querySelector(".e-cargo").value.trim(),
+    empresa: div.querySelector(".e-empresa").value.trim(),
+    inicio: div.querySelector(".e-inicio").value.trim(),
+    fim: div.querySelector(".e-fim").value.trim(),
+    tarefas: div.querySelector(".e-tarefas").value.split("\n").map(s=>s.trim()).filter(Boolean)
+  })).filter(e=>e.cargo||e.empresa);
+  const formacao = [...document.querySelectorAll(".formacao")].map(div=>({
+    curso: div.querySelector(".f-curso").value.trim(),
+    instituicao: div.querySelector(".f-inst").value.trim(),
+    ano: div.querySelector(".f-ano").value.trim()
+  })).filter(f=>f.curso||f.instituicao);
+  return {
+    nome: val("nome"), cargo_pretendido: val("cargo"), email: val("email"),
+    telefone: val("telefone"), cidade: val("cidade"), nacionalidade: val("nacionalidade"), nascimento: val("nascimento"), resumo: val("resumo"), digitais: val("digitais"), carta: val("carta"),
+    experiencia, formacao,
+    competencias: val("competencias").split(",").map(s=>s.trim()).filter(Boolean),
+    linguas: lines("linguas").map(l=>{const p=l.split(/[—-]/);return{lingua:(p[0]||"").trim(),nivel:(p[1]||"").trim()}}),
+    certificacoes: lines("certificacoes"),
+    template: template
+  };
+}
+
+function render(d, clean){
+  const nasc = d.nascimento ? d.nascimento.split("-").reverse().join("/") : "";
+  const contato = [d.email, d.telefone, d.cidade, d.nacionalidade, nasc ? "Nasc.: "+nasc : ""].filter(Boolean).join("  ·  ");
+  let head = "<h1>"+esc(d.nome||"O seu nome")+"</h1>" +
+    (d.cargo_pretendido ? '<div class="cargo">'+esc(d.cargo_pretendido)+"</div>" : "") +
+    (contato ? '<div class="contato'+(clean?"":" locked")+'">'+esc(contato)+"</div>" : "");
+  if (template === "moderno") head = '<div class="band">'+head+"</div>";
+  else head = '<div class="head">'+head+"</div>";
+  let h = head;
+  if (d.resumo) h += "<h3>Apresentação pessoal</h3><p>"+esc(d.resumo)+"</p>";
+  if (d.experiencia.length){
+    h += "<h3>Experiência profissional</h3>";
+    d.experiencia.forEach(e=>{
+      const datas = [e.inicio,e.fim].filter(Boolean).join(" – ");
+      h += '<div class="job"><div class="job-head"><span class="item">'+esc(e.cargo||e.empresa)+"</span>" +
+        (datas ? '<span class="datas">'+esc(datas)+"</span>" : "") + "</div>" +
+        (e.cargo && e.empresa ? '<div class="empresa">'+esc(e.empresa)+"</div>" : "");
+      if (e.tarefas.length) h += "<ul>"+e.tarefas.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>";
+      h += "</div>";
+    });
+  }
+  if (d.formacao.length){
+    h += "<h3>Educação e formação</h3>"+d.formacao.map(f=>{
+      const datas = f.ano ? '<span class="datas">'+esc(f.ano)+"</span>" : "";
+      return '<div class="job"><div class="job-head"><span class="item">'+esc(f.curso||f.instituicao)+"</span>"+datas+"</div>" +
+        (f.curso && f.instituicao ? '<div class="empresa">'+esc(f.instituicao)+"</div>" : "") + "</div>";
+    }).join("");
+  }
+  if (d.competencias.length)
+    h += '<h3>Competências pessoais</h3><p class="skills">'+d.competencias.map(esc).join("<b>·</b>")+"</p>";
+  if (d.linguas.length)
+    h += '<h3>Competências linguísticas (QECR)</h3><div class="duo">'+d.linguas.map(l=>
+      "<div>"+esc(l.lingua)+(l.nivel?' <span class="lvl">— '+esc(l.nivel)+"</span>":"")+"</div>").join("")+"</div>";
+  if (d.digitais) h += "<h3>Competências digitais</h3><p>"+esc(d.digitais)+"</p>";
+  if (d.carta) h += "<h3>Carta de condução</h3><p>"+esc(d.carta)+"</p>";
+  if (d.certificacoes.length)
+    h += "<h3>Certificações e cursos</h3><ul>"+d.certificacoes.map(c=>"<li>"+esc(c)+"</li>").join("")+"</ul>";
+  if (clean) return h;
+  const cv = document.getElementById("cv");
+  cv.className = template;
+  cv.innerHTML = h + '<div class="wm"><span>PRÉ-VISUALIZAÇÃO</span></div>';
+}
+
+
+/* ---------- Score gratuito (rubrica transparente, 100 pontos) ---------- */
+const ACTION_VERBS=["atend","organiz","gerenc","coorden","lider","vend","negoci","resolv","cri","desenvolv","implement","reduz","aument","melhor","trein","supervision","control","oper","realiz","execut","planej","administr","produz","entreg","suport","analis","elabor","prepar","mant","garant","confer","regist","receb","auxili","apoi","cuid","limp","cozinh","dirig","entreg"];
+function normTxt(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function computeScore(d){
+  const rows=[]; const add=(name,pts,max,tip)=>rows.push({name,pts:Math.round(pts),max,tip:pts<max?tip:""});
+  // Contacto completo — 10
+  let c=0; if(d.nome&&d.nome.trim().split(/\s+/).length>=2)c+=3; else if(d.nome)c+=1.5;
+  if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||""))c+=3;
+  if((d.telefone||"").replace(/\D/g,"").length>=8)c+=2;
+  if(d.cidade)c+=2;
+  add("Contacto completo",c,10,"+pontos com nome completo, e-mail válido, telemóvel e morada/localidade — o RH precisa de conseguir falar consigo.");
+  // Cargo pretendido — 8
+  let cg=0; if(d.cargo_pretendido)cg+=5; if((d.cargo_pretendido||"").trim().length>=12)cg+=3;
+  add("Função pretendida clara",cg,8,"Escreva a função exata que procura (ex.: “Rececionista de hotel”), não só a área.");
+  // Resumo — 12
+  let r=0; const res=(d.resumo||"").trim();
+  if(res)r+=6; if(res.length>=120&&res.length<=700)r+=3;
+  const cargoWords=normTxt(d.cargo_pretendido).split(/\W+/).filter(w=>w.length>3);
+  if(res&&(cargoWords.some(w=>normTxt(res).includes(w))||/\d+\s*(anos|ano)/.test(normTxt(res))))r+=3;
+  add("Apresentação pessoal",r,12,"2–4 frases: quem é, anos de experiência e a função que procura.");
+  // Experiência — 30
+  const exp=d.experiencia||[]; const tarefas=exp.flatMap(e=>e.tarefas||[]);
+  let ex=0; if(exp.length)ex+=8; if(exp.length>=2)ex+=2;
+  if(exp.length&&exp.every(e=>e.inicio))ex+=5; else if(exp.some(e=>e.inicio))ex+=2.5;
+  if(tarefas.length>=3)ex+=7; else ex+=tarefas.length*2;
+  const verbHits=tarefas.filter(t=>ACTION_VERBS.some(v=>normTxt(t).startsWith(v)||normTxt(t).includes(" "+v))).length;
+  if(tarefas.length&&verbHits>=Math.ceil(tarefas.length/2))ex+=4; else if(verbHits)ex+=2;
+  if(tarefas.some(t=>/\d/.test(t)))ex+=4;
+  ex=Math.min(ex,30);
+  add("Experiência com datas, tarefas e resultados",ex,30,"Datas (mm/aaaa) em cada experiência, 3+ tarefas com verbos de ação (atendi, organizei, reduzi) e números quando existirem (ex.: “40 clientes/dia”).");
+  // Formação — 10
+  const fo=d.formacao||[]; let f=0; if(fo.length)f+=6;
+  if(fo.length&&fo.every(x=>x.instituicao&&x.ano))f+=4; else if(fo.some(x=>x.instituicao||x.ano))f+=2;
+  add("Educação e formação",f,10,"Qualificação + instituição + data de conclusão (mm/aaaa).");
+  // Competências — 12
+  const comp=d.competencias||[]; let sk=0;
+  if(comp.length>=3)sk+=5; else sk+=comp.length*1.5;
+  if(comp.length>=5)sk+=3;
+  if(comp.length&&cargoWords.length&&comp.some(x=>cargoWords.some(w=>normTxt(x).includes(w)||normTxt(x).split(/\W+/).some(sw=>sw.length>3&&sw.slice(0,5)===w.slice(0,5)))))sk+=4;
+  else if(comp.length&&!cargoWords.length)sk+=2;
+  add("Competências relevantes para a função",Math.min(sk,12),12,"5+ competências ligadas à função pretendida (as palavras da vaga contam na triagem).");
+  // Línguas — 8
+  const li=d.linguas||[]; let l=0; if(li.length)l+=4; if(li.length>=2)l+=2;
+  if(li.length&&li.every(x=>x.nivel))l+=2;
+  add("Línguas com nível QECR",Math.min(l,8),8,"Cada língua com o nível do Quadro Europeu (A1–C2) ou Nativo — é o padrão pedido na Europa.");
+  // Certificações — 5
+  const ce=d.certificacoes||[]; let ct=0; if(ce.length)ct+=3; if(ce.length>=2)ct+=2;
+  add("Certificações e cursos",ct,5,"Cursos e certificados, mesmo os gratuitos e curtos.");
+  // Completude geral — 5
+  const sections=[d.nome,d.cargo_pretendido,d.resumo,exp.length,fo.length,comp.length,li.length,ce.length];
+  const filled=sections.filter(Boolean).length;
+  add("Completude geral",filled/sections.length*5,5,"Preencha todas as secções — campos vazios baixam a triagem.");
+  const score=Math.max(0,Math.min(100,Math.round(rows.reduce((a,x)=>a+x.pts,0))));
+  const label=score>=85?"Excelente":score>=65?"Bom":score>=40?"Regular":"Fraco";
+  return {score,label,rows};
+}
+function renderScore(d){
+  const s=computeScore(d);
+  document.getElementById("scorePct").textContent=s.score+"%";
+  document.getElementById("scoreLabel").textContent=s.label;
+  document.getElementById("scoreFill").style.width=s.score+"%";
+  document.getElementById("scoreRows").innerHTML=s.rows.map(x=>
+    '<div class="sc-row"><span class="sc-name">'+esc(x.name)+'</span><span class="sc-pts">'+x.pts+" / "+x.max+"</span>"+
+    (x.tip?'<span class="sc-tip"><b>+'+(x.max-x.pts)+'%</b> se melhorar: '+esc(x.tip)+"</span>":"")+"</div>").join("");
+  return s;
+}
+
+function save(){try{localStorage.setItem("cvPedidoEU",JSON.stringify(collect()))}catch(e){}}
+function update(){const d=collect();render(d);renderScore(d);save();if(document.getElementById("downloadBtn"))checkUnlock()}
+function bind(){document.querySelectorAll("input,textarea").forEach(el=>{el.oninput=update})}
+
+function valid(forSend){
+  const d = collect();
+  if (!d.nome) return "Preencha o nome completo.";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return "Preencha um e-mail válido (é para lá que vai o PDF).";
+  if (!d.experiencia.length && !d.formacao.length) return "Adicione pelo menos uma experiência ou uma formação.";
+  if (!document.getElementById("consent").checked) return "Assinale a autorização de uso dos dados para continuar.";
+  if (forSend && !validCode(val("code"))) return "Código inválido: introduza o código da compra do e-mail da Hotmart (HP seguido de números, ex.: HP1234567890).";
+  return "";
+}
+function validCode(c){return /^HP\d{6,}$/i.test(String(c||"").trim())}
+function hashAnswers(d){const str=JSON.stringify(d);let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return h.toString(16)}
+let unlockToken=null; // {code,email,hash,token,exp} emitido pelo backend após verificar o pagamento
+try{unlockToken=JSON.parse(localStorage.getItem("cvUnlockEU")||"null")}catch(e){}
+function tokenValid(code,d){
+  return !!(unlockToken && unlockToken.token && unlockToken.exp>Date.now() &&
+    unlockToken.code===code.toUpperCase() && unlockToken.email===d.email.toLowerCase() &&
+    unlockToken.hash===hashAnswers(d));
+}
+function checkUnlock(){
+  const code=val("code"), d=collect();
+  const ready = validCode(code) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) && !!d.nome;
+  const btn=document.getElementById("downloadBtn");
+  btn.disabled=!ready;
+  btn.className="btn "+(ready?"btn-download":"btn-lock");
+  btn.textContent=!ready?"🔒 Descarregar PDF (introduza o código da compra)":
+    tokenValid(code,d)?"⬇ Descarregar PDF agora (limpo, sem marca de água)":"🔓 Verificar pagamento e descarregar PDF";
+  return ready;
+}
+const VERIFY_ERRORS={
+  not_found:"Pagamento ainda não confirmado. Se acabou de pagar, aguarde alguns minutos e tente de novo; confirme também se o código (HP + números) está igual ao do e-mail da Hotmart.",
+  email_mismatch:"Este código não corresponde a esse e-mail. Introduza o mesmo e-mail usado na compra na Hotmart.",
+  revoked:"Esta compra foi reembolsada ou cancelada, por isso o download está bloqueado. Se acha que é engano, fale connosco: "+SUPPORT,
+  product_mismatch:"Este código é de outro produto. Introduza o código da compra do Currículo Europeu Automático.",
+  rate_limited:"Muitas tentativas seguidas. Aguarde um minuto e tente de novo.",
+  invalid_input:"Introduza o código da compra válido (HP + números) e o e-mail usado na compra."
+};
+async function verifyPurchase(code,d){
+  if(BACKEND.startsWith("SUBSTITUIR")) throw new Error("backend_not_configured");
+  const res=await fetch(BACKEND+"/verify",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({code:code.toUpperCase(),email:d.email})});
+  const body=await res.json().catch(()=>({}));
+  if(!res.ok||!body.token) throw new Error(body.error||"verify_failed");
+  unlockToken={code:code.toUpperCase(),email:d.email.toLowerCase(),hash:hashAnswers(d),
+    token:body.token,exp:Date.parse(body.expiresAt)||(Date.now()+15*60000)};
+  try{localStorage.setItem("cvUnlockEU",JSON.stringify(unlockToken))}catch(e){}
+}
+async function downloadPdf(){
+  const err=valid(true);
+  if(err){document.getElementById("msg").textContent=err;return}
+  if(!checkUnlock()){document.getElementById("msg").textContent="Introduza o código da compra válido (HP + números) e o e-mail usado na compra para desbloquear.";return}
+  const code=val("code"), d0=collect();
+  if(!tokenValid(code,d0)){
+    const btn=document.getElementById("downloadBtn"); btn.disabled=true; btn.textContent="A verificar pagamento…";
+    try{ await verifyPurchase(code,d0); }
+    catch(e){
+      checkUnlock();
+      document.getElementById("msg").textContent =
+        VERIFY_ERRORS[e.message] ||
+        "Não conseguimos verificar o pagamento agora. Tente de novo em alguns minutos ou envie a cópia do pedido — tratamos por e-mail o mais rápido possível (meta: 10 minutos em horário de suporte). Suporte: "+SUPPORT;
+      return;
+    }
+    checkUnlock();
+  }
+  const d=collect();
+  document.getElementById("printCv").innerHTML='<div id="cvPrint" class="'+template+'">'+render(d,true)+"</div>";
+  // reuse #cv styles for print clone
+  const pc=document.getElementById("cvPrint"); pc.id="cv";
+  document.getElementById("msg").textContent="A abrir a janela de impressão — escolha \u201CGuardar como PDF\u201D para baixar o currículo limpo.";
+  setTimeout(()=>window.print(),60);
+}
+function goCheckout(){
+  const err = valid(false);
+  if (err){document.getElementById("msg").textContent = err;return}
+  save();
+  if (CHECKOUT.startsWith("SUBSTITUIR")){
+    document.getElementById("msg").textContent = "Checkout ainda não ligado (link Hotmart por substituir). As respostas ficaram guardadas neste dispositivo.";
+    return;
+  }
+  window.open(CHECKOUT,"_blank");
+}
+function sendOrder(){
+  const err = valid(true);
+  if (err){document.getElementById("msg").textContent = err;return}
+  const d = collect(); save();
+  const sc = computeScore(d);
+  const body = "Currículo Europeu Automático — pedido\nCódigo Hotmart: "+val("code")+"\nScore gratuito do CV: "+sc.score+"% ("+sc.label+") — estimativa, sem garantia de aceitação"+
+    "\nE-mail de entrega: "+d.email+"\nModelo: "+template+
+    "\n\nRespostas (JSON):\n"+JSON.stringify(d,null,2);
+  document.getElementById("msg").textContent =
+    "A abrir o seu e-mail com a cópia do pedido — basta enviar. Se não abrir, envie manualmente para "+SUPPORT+". Se o download acima falhar, tratamos por e-mail o mais rápido possível (meta: 10 minutos em horário de suporte).";
+  window.location.href = "mailto:"+SUPPORT+"?subject="+encodeURIComponent("Currículo Europeu Automático — "+val("code"))+"&body="+encodeURIComponent(body);
+}
+
+// Restaurar respostas guardadas
+(function(){
+  let d = null;
+  try{d = JSON.parse(localStorage.getItem("cvPedidoEU")||"null")}catch(e){}
+  if (d){
+    const set=(id,v)=>{if(v)document.getElementById(id).value=v};
+    set("nome",d.nome);set("cargo",d.cargo_pretendido);set("email",d.email);
+    set("telefone",d.telefone);set("cidade",d.cidade);set("nacionalidade",d.nacionalidade);set("nascimento",d.nascimento);set("resumo",d.resumo);set("digitais",d.digitais);set("carta",d.carta);
+    set("competencias",(d.competencias||[]).join(", "));
+    set("linguas",(d.linguas||[]).map(l=>l.lingua+(l.nivel?" — "+l.nivel:"")).join("\n"));
+    set("certificacoes",(d.certificacoes||[]).join("\n"));
+    (d.experiencia||[]).forEach(addExp); (d.formacao||[]).forEach(addForm);
+    if (d.template) template = d.template;
+  }
+  if (!document.querySelector(".exp")) addExp();
+  if (!document.querySelector(".formacao")) addForm();
+  document.querySelectorAll(".tpl").forEach(b=>b.classList.toggle("on",b.dataset.t===template));
+  bind(); update();
+})();
+</script></body></html>
